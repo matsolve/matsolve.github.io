@@ -52,7 +52,6 @@
   var ROLE = {
     'first':'first author',
     'corresponding':'corresponding author',
-    'co-corresponding':'co-corresponding author',
     'co-author':'co-author'
   };
 

@@ -42,7 +42,8 @@
 
   /* ---------- publications ---------- */
   var PUBS = JSON.parse(document.getElementById('pubdata').textContent);
-  PUBS.sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id; });
+  /* "sort"(선택): 표시 날짜는 두고 순서만 바꿀 때 쓰는 정렬용 날짜 */
+  PUBS.sort(function(a,b){ var x = a.sort || a.date, y = b.sort || b.date; return x < y ? 1 : x > y ? -1 : b.id - a.id; });
   /* 연도별 연번: 그 해에서 오래된 논문이 1번 (필터와 무관하게 고정) */
   PUBS.slice().reverse().forEach(function(p, i, arr){
     var prev = arr[i-1];
